@@ -115,6 +115,12 @@ class EcowittProcessor(HttpReceiver, DisplayProcessor):
             endpoint.setdefault("allow_get", True)
         super().__init__(name, config, ctx, valueProvider, collect_data)
 
+    def record_fields(self):
+        return [{"name": "date", "type": "date"}] + [
+            {"name": name, "type": "float", "required": False}
+            for name in sorted(self._sensor_fields)
+        ]
+
     def enrich_record(self, record):
         # Conversions run before derived fields that depend on converted values.
         for target, dependencies, function in self._derived:

@@ -77,3 +77,14 @@ class ReceiverTests(unittest.TestCase):
         _, p = self.make(collect=False)
         with self.assertRaises(HttpRequestError):
             p.processHTTPCall(temp2f="68")
+
+    def test_processed_record_keeps_derived_values(self):
+        _, p = self.make()
+        self.assertTrue(p.ingest_record({
+            "date": "2026-01-01T10:00:00Z",
+            "room_temperature_f": 68,
+            "room_temperature_c": 21,
+            "room_dewpoint_c": 9.5,
+        }))
+        self.assertEqual(p.getValue("room_temperature_c"), 21)
+        self.assertEqual(p.getValue("room_dewpoint_c"), 9.5)
